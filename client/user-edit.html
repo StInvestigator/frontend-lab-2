@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Edit user — SafeHome</title>
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="site-brand">
+        <img src="src/assets/logo.svg" alt="insurance logo" class="logo">
+        <a class="site-title" href="index.html">SafeHome Insurance</a>
+    </div>
+    <nav class="top-nav">
+        <a href="users.html">Users</a>
+        <a href="policies.html">Policies</a>
+        <a href="customers.html">Customers</a>
+        <a href="claims.html">Claims</a>
+        <a class="link-logout" href="logout.html">Logout</a>
+    </nav>
+</header>
+<main class="container">
+    <article class="card">
+        <h2>Edit user</h2>
+        <form class="form" action="#" method="post">
+            <label for="e-username">Username</label>
+            <input id="e-username" name="username" type="text" value="j.smith"
+                   required>
+            <label for="e-fullname">Full name</label>
+            <input id="e-fullname" name="fullname" type="text" value="John Smith"
+                   required>
+            <label for="e-email">Email</label>
+            <input id="e-email" name="email" type="email"
+                   value="john.smith@example.com" required>
+            <!-- Example of validation error (server-side) -->
+            <p class="error-message">Email already in use</p>
+
+            <label for="e-role">Role</label>
+            <select id="e-role" name="role">
+                <option value="regular" selected>Regular</option>
+                <option value="admin">Admin</option>
+            </select>
+            <div class="form-actions mt">
+                <a class="btn btn--success" href="users.html">Save</a>
+                <a class="btn btn--muted" href="users.html">Cancel</a>
+            </div>
+        </form>
+    </article>
+</main>
+<footer class="site-footer">
+    <p>© 2026 SafeHome Insurance</p>
+</footer>
+</body>
+</html>

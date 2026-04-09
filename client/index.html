@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dashboard — SafeHome</title>
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<script type="module" src="src/dashboard.js"></script>
+<body>
+<header class="site-header">
+    <div class="site-brand">
+        <img src="src/assets/logo.svg" alt="insurance logo" class="logo">
+        <a class="site-title" href="index.html">SafeHome Insurance</a>
+    </div>
+    <nav class="top-nav">
+        <a href="users.html">Users</a>
+        <a href="policies.html">Policies</a>
+        <a href="customers.html">Customers</a>
+        <a href="claims.html">Claims</a>
+        <a class="link-logout" href="logout.html">Logout</a>
+    </nav>
+</header>
+<div class="container">
+    <main class="main-content">
+        <h2>Welcome, Admin</h2>
+        <section class="cards">
+            <article class="stat-card">
+                <h3>Policies</h3>
+                <p class="stat-number" id="policies-count">Loading...</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Claims</h3>
+                <p class="stat-number" id="claims-count">Loading...</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Customers</h3>
+                <p class="stat-number" id="customers-count">Loading...</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Payments</h3>
+                <p class="stat-number" id="payments-count">Loading...</p>
+            </article>
+        </section>
+        <section class="recent">
+            <h3>Recent activity</h3>
+            <ul class="list-plain">
+                <li>Claim #1459 created by user <strong>j.smith</strong></li>
+                <li>Policy P-2025-009 renewed</li>
+                <li>New customer registered: <strong>Olena Petrova</strong></li>
+            </ul>
+        </section>
+    </main>
+</div>
+<footer class="site-footer">
+    <p>© 2026 SafeHome Insurance</p>
+</footer>
+</body>
+</html>

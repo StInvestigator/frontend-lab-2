@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Forbidden (403){% endblock %}
+
+{% block content %}
+  <div class="error-page">
+    <h1>403 — Forbidden</h1>
+    <p>You cant do that</p>
+    <a href="{% url 'home' %}">Take me home :(</a>
+  </div>
+{% endblock %}

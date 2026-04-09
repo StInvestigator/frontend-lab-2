@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Insurance — Login</title>
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<body class="page-login">
+<header class="site-header">
+    <div class="site-brand">
+        <img src="src/assets/logo.svg" alt="insurance logo" class="logo">
+        <h1 class="site-title">SafeHome Insurance</h1>
+    </div>
+</header>
+<main class="center-wrapper">
+    <article class="card card--small">
+        <h2>Sign in</h2>
+        <!-- login form (no JS) -->
+        <form action="index.html" method="get" class="form">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" required
+                   autocomplete="username">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required
+                   autocomplete="current-password">
+            <div class="form-actions mt">
+                <button type="submit" class="btn btn--success">Sign in</button>
+            </div>
+        </form>
+    </article>
+</main>
+<footer class="site-footer">
+    <p>© 2026 SafeHome Insurance</p>
+</footer>
+</body>
+</html>

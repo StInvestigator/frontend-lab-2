@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Customers — SafeHome</title>
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<script type="module" src="/src/customers.js"></script>
+<body>
+<header class="site-header">
+    <div class="site-brand">
+        <img src="src/assets/logo.svg" alt="insurance logo" class="logo">
+        <a class="site-title" href="index.html">SafeHome Insurance</a>
+    </div>
+    <nav class="top-nav">
+        <a href="users.html">Users</a>
+        <a href="policies.html">Policies</a>
+        <a href="customers.html">Customers</a>
+        <a href="claims.html">Claims</a>
+        <a class="link-logout" href="logout.html">Logout</a>
+    </nav>
+</header>
+<main class="container">
+    <h2>Customers</h2>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Full name</th>
+            <th>Tax number</th>
+            <th>Phone</th>
+            <th>Email</th>
+        </tr>
+        </thead>
+        <tbody id="customers-table-body">
+        <tr>
+            <td colspan="5">Loading...</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="pagination">
+        <button id="prev-page">Previous</button>
+        <span id="page-info">Page 1</span>
+        <button id="next-page">Next</button>
+    </div>
+</main>
+<footer class="site-footer"><p>© 2026 SafeHome Insurance</p></footer>
+</body>
+</html>

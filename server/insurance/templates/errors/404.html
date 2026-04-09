@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found (404){% endblock %}
+
+{% block content %}
+  <div class="error-page">
+    <h1>404 — Not found</h1>
+    <p>Where is it?</p>
+    <a href="{% url 'home' %}">Home</a>
+  </div>
+{% endblock %}
