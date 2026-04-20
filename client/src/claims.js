@@ -4,7 +4,7 @@ let currentPage = 1;
 const pageSize = 10;
 let totalPages = 1;
 
-async function loadClaims(page = 1) {
+export async function loadClaims(page = 1) {
     try {
         const response = await fetch(
             `${API_URL}?page=${page}&page_size=${pageSize}`
@@ -28,7 +28,7 @@ async function loadClaims(page = 1) {
     }
 }
 
-function renderClaims(claims) {
+export function renderClaims(claims) {
     const tbody = document.getElementById("claims-table-body");
 
     if (!claims.length) {
@@ -51,7 +51,7 @@ function renderClaims(claims) {
     `).join("");
 }
 
-function updatePagination() {
+export function updatePagination() {
     document.getElementById("page-info").textContent =
         `Page ${currentPage} of ${totalPages}`;
 
@@ -62,7 +62,7 @@ function updatePagination() {
         currentPage === totalPages;
 }
 
-function showError() {
+export function showError() {
     document.getElementById("claims-table-body").innerHTML = `
         <tr>
             <td colspan="5">Failed to load claims</td>
@@ -70,18 +70,28 @@ function showError() {
     `;
 }
 
-document.getElementById("prev-page").addEventListener("click", () => {
-    if (currentPage > 1) {
-        loadClaims(currentPage - 1);
-    }
-});
+export function initClaimsPage() {
+    const prevBtn = document.getElementById("prev-page");
+    const nextBtn = document.getElementById("next-page");
 
-document.getElementById("next-page").addEventListener("click", () => {
-    if (currentPage < totalPages) {
-        loadClaims(currentPage + 1);
+    if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+            if (currentPage > 1) {
+                loadClaims(currentPage - 1);
+            }
+        });
     }
-});
 
-document.addEventListener("DOMContentLoaded", () => {
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+            if (currentPage < totalPages) {
+                loadClaims(currentPage + 1);
+            }
+        });
+    }
     loadClaims();
-});
+}
+
+if (typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", initClaimsPage);
+}

@@ -1,6 +1,6 @@
 const API_URL = "http://localhost:8000/api/analytics/counts/";
 
-async function loadDashboardStats() {
+export async function loadDashboardStats() {
     try {
         const response = await fetch(API_URL);
 
@@ -18,7 +18,7 @@ async function loadDashboardStats() {
     }
 }
 
-function updateStats(data) {
+export function updateStats(data) {
     document.getElementById("policies-count").textContent =
         data.policies_count ?? 0;
 
@@ -32,7 +32,7 @@ function updateStats(data) {
         data.payments_count ?? 0;
 }
 
-function showError() {
+export function showError() {
     const statElements = [
         "policies-count",
         "claims-count",
@@ -45,4 +45,10 @@ function showError() {
     });
 }
 
-document.addEventListener("DOMContentLoaded", loadDashboardStats);
+export function initDashboard() {
+    loadDashboardStats();
+}
+
+if (typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", initDashboard);
+}

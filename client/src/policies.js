@@ -4,7 +4,7 @@ let currentPage = 1;
 const pageSize = 10;
 let totalPages = 1;
 
-async function loadPolicies(page = 1) {
+export async function loadPolicies(page = 1) {
     try {
         const response = await fetch(
             `${API_URL}?page=${page}&page_size=${pageSize}`
@@ -28,7 +28,7 @@ async function loadPolicies(page = 1) {
     }
 }
 
-function renderPolicies(policies) {
+export function renderPolicies(policies) {
     const tbody = document.getElementById("policies-table-body");
 
     if (!policies.length) {
@@ -53,7 +53,7 @@ function renderPolicies(policies) {
     `).join("");
 }
 
-function updatePagination() {
+export function updatePagination() {
     document.getElementById("page-info").textContent =
         `Page ${currentPage} of ${totalPages}`;
 
@@ -64,7 +64,7 @@ function updatePagination() {
         currentPage === totalPages;
 }
 
-function showError() {
+export function showError() {
     document.getElementById("policies-table-body").innerHTML = `
         <tr>
             <td colspan="7">Failed to load policies</td>
@@ -72,18 +72,29 @@ function showError() {
     `;
 }
 
-document.getElementById("prev-page").addEventListener("click", () => {
-    if (currentPage > 1) {
-        loadPolicies(currentPage - 1);
-    }
-});
+export function initPoliciesPage() {
+    const prevBtn = document.getElementById("prev-page");
+    const nextBtn = document.getElementById("next-page");
 
-document.getElementById("next-page").addEventListener("click", () => {
-    if (currentPage < totalPages) {
-        loadPolicies(currentPage + 1);
+    if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+            if (currentPage > 1) {
+                loadPolicies(currentPage - 1);
+            }
+        });
     }
-});
 
-document.addEventListener("DOMContentLoaded", () => {
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+            if (currentPage < totalPages) {
+                loadPolicies(currentPage + 1);
+            }
+        });
+    }
+
     loadPolicies();
-});
+}
+
+if (typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", initPoliciesPage);
+}
